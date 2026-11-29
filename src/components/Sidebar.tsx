@@ -203,7 +203,7 @@ function SidebarContent({ view, onView, signedIn, isAdmin, canUseApp, storeName,
           </div>
           <div>
             <div className="text-[13px] leading-tight font-bold tracking-tight">
-              Review Command
+              mimiyori
             </div>
             <div className="text-[10px] leading-tight font-medium tracking-wide text-faint uppercase">
               口コミ・予約 統合管理
@@ -253,7 +253,7 @@ function SidebarContent({ view, onView, signedIn, isAdmin, canUseApp, storeName,
           食べログ / ホットペッパー / Google / トレタ / 一休 / Retty
         </div>
         <div className="mt-3 text-[10px] font-semibold text-faint">
-          gourmet · Supabase連携版
+          mimiyori · Supabase連携版
         </div>
       </div>
     </>
