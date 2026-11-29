@@ -94,6 +94,10 @@ try {
     assert.equal(await f.page.getByRole('button', { name: /Retty.*未登録/ }).count(), 1);
     if (process.env.GOURMET_UI_PROOF_DIR) { await mkdir(process.env.GOURMET_UI_PROOF_DIR, { recursive: true }); await f.page.screenshot({ path: join(process.env.GOURMET_UI_PROOF_DIR, `site-status-${width}.png`) }); }
     if (width === 375) await f.page.getByRole('button', { name: 'メニュー', exact: true }).click();
+    assert.equal(await f.page.title(), 'mimiyori — 口コミ・予約 統合管理');
+    const sidebar = width === 375 ? f.page.getByRole('dialog', { name: 'メニュー', exact: true }) : f.page.getByRole('complementary');
+    await sidebar.getByText('mimiyori', { exact: true }).waitFor({ timeout: 5000 });
+    await sidebar.getByText('mimiyori · Supabase連携版', { exact: true }).waitFor({ timeout: 5000 });
     await f.page.getByRole('button', { name: 'AI分析', exact: true }).click();
     await f.page.getByText('分析対象：全サイト（取り込み済みデータのみ）', { exact: true }).waitFor();
     await f.page.getByText(/取得用アカウント：2サイト登録済み/).waitFor();
